@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vogue Wagon website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: wine field as dominant, stone support, champagne accent. Serif display + clean sans. Hash-routed views. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f6,#141012);--ink:light-dark(#1f1a1c,#f1ebe6);--mute:light-dark(#6b6266,#b3a9ad);--wine:light-dark(#3f1526,#2a0f1a);--wine2:light-dark(#5a2238,#43192b);--stone:light-dark(#efe8de,#1f191b);--line:light-dark(#e2d9cd,#352b2f);--gold:#c9a46a;--card:light-dark(#ffffff,#1b1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,5.4vw,64px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:64ch}a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:#22140f;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute)}
+.view{display:none}.view.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--wine) 94%,transparent);backdrop-filter:blur(10px);color:#f6eee8}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500;opacity:.82}
+nav a:hover{opacity:1}nav a.on{opacity:1;background:rgba(255,255,255,.1)}
+.bar .btn{min-height:42px;padding:0 20px;font-size:15px}
+#menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer}
+@media(max-width:860px){
+ #menu{display:block}.bar>.btn{display:none}
+ nav{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--wine);padding:8px max(5vw,16px) 20px;display:none}
+ nav.open{display:flex}nav a{padding:14px 12px;font-size:17px}
+}
+</style>
+<header>
+ <div class="bar">
+  <a class="logo" href="#home" aria-label="Vogue Wagon home">
+   <svg viewBox="0 0 32 32" fill="none" stroke="#c9a46a" stroke-width="1.8" stroke-linecap="round"><path d="M16 9a3 3 0 1 1 3-3c0 1.5-3 2.2-3 4v1L3.5 22.5c-.8.8-.3 2 .8 2h23.4c1.1 0 1.6-1.2.8-2L16 11"/></svg>
+   Vogue Wagon
+  </a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav">
+   <a href="#home">Home</a><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#services">Services</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact">Book a styling call</a>
+ </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home">
+<style>
+.hero{background:var(--wine);color:#f6eee8;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .copy{padding-bottom:clamp(40px,6vw,96px)}
+.hero .lead{color:#dccfd4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15)}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;color:var(--gold);line-height:1}
+.facts span{font-size:14px;color:#cdbfc5}
+.rail{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .copy{padding-bottom:8px}}
+</style>
+<div class="band hero">
+ <div class="wrap">
+  <div class="copy">
+   <h1>Your stylist, your wardrobe, always fresh</h1>
+   <p class="lead">A personal fashion designer chooses your outfits, fits them to you and delivers them pressed and ready. We collect what you've worn, clean it professionally and bring the next looks, so you never shop, wash or iron again.</p>
+   <div class="cta"><a class="btn" href="#plans">See plans</a><a class="btn ghost" href="#how">How it works</a></div>
+   <div class="facts">
+    <div><b>10</b><span>sets a month</span></div>
+    <div><b>2×</b><span>every piece, styled two ways</span></div>
+    <div><b>0</b><span>laundry or ironing at home</span></div>
+   </div>
+  </div>
+  <!-- Illustrated clothes rail -->
+  <svg class="rail" viewBox="0 0 560 470" role="img" aria-label="A clothes rail of pressed shirts, a blazer and a garment bag">
+   <defs>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8fb3dc"/><stop offset="1" stop-color="#6f95c4"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f4efe7"/><stop offset="1" stop-color="#ddd3c4"/></linearGradient>
+    <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#2d3a55"/><stop offset="1" stop-color="#1d263b"/></linearGradient>
+    <linearGradient id="g4" x1="0" x2="1"><stop offset="0" stop-color="#c7a98a"/><stop offset="1" stop-color="#a98a6b"/></linearGradient>
+    <linearGradient id="g5" x1="0" x2="1"><stop offset="0" stop-color="#d7c9d0"/><stop offset="1" stop-color="#b9a7b0"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f4b" stop-opacity=".9"/><stop offset="1" stop-color="#3f1526" stop-opacity="0"/></linearGradient>
+   </defs>
+   <ellipse cx="300" cy="90" rx="260" ry="150" fill="url(#light)"/>
+   <!-- floor shadow -->
+   <ellipse cx="290" cy="462" rx="250" ry="16" fill="#000" opacity=".25"/>
+   <!-- rail -->
+   <rect x="40" y="60" width="500" height="7" rx="3.5" fill="#c9a46a"/>
+   <rect x="40" y="60" width="500" height="2.5" rx="1.2" fill="#f1dcb3"/>
+   <rect x="48" y="66" width="6" height="400" fill="#a7844f"/><rect x="526" y="66" width="6" height="400" fill="#a7844f"/>
+   <rect x="30" y="458" width="42" height="6" rx="3" fill="#a7844f"/><rect x="508" y="458" width="42" height="6" rx="3" fill="#a7844f"/>
+   <g id="shirts"></g>
+   <!-- garment bag -->
+   <g transform="translate(440 63)">
+    <path d="M10 0 q0 -8 6 -8" stroke="#d9c39a" stroke-width="2.5" fill="none"/>
+    <path d="M-34 22 L16 8 L66 22 L70 330 Q16 344 -38 330 Z" fill="#241016"/>
+    <path d="M16 8 L66 22 L70 330 Q44 337 16 339 Z" fill="#170a0f"/>
+    <path d="M-34 22 L-38 330" stroke="#5b2a3c" stroke-width="2"/>
+    <line x1="16" y1="40" x2="16" y2="320" stroke="#c9a46a" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <rect x="-8" y="70" width="48" height="30" rx="3" fill="#c9a46a"/>
+    <text x="16" y="90" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" fill="#2a1418" font-weight="600">VW</text>
+   </g>
+  </svg>
+ </div>
+</div>
+
+<style>
+.idea .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pillars div{border-top:1px solid var(--line);padding-top:18px}
+.pillars svg{width:34px;height:34px;stroke:var(--wine2);margin-bottom:10px}
+:root[data-theme=dark] .pillars svg{stroke:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pillars svg{stroke:var(--gold)}}
+.pillars h3{font-size:24px}.pillars p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.idea .wrap,.pillars{grid-template-columns:1fr}}
+</style>
+<div class="band idea">
+ <div class="wrap">
+  <div>
+   <h2>More than clothing: a wardrobe that manages itself</h2>
+   <p class="lead">Fashion, alterations, laundry and delivery under one subscription, built for people who want to look their best without spending their evenings on it.</p>
+   <a class="btn" href="#how" style="margin-top:8px">See the monthly rotation</a>
+  </div>
+  <div class="pillars">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg><h3>A designer of your own</h3><p>A personal stylist learns your build, work and taste, then picks and pairs every outfit.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M4 20 20 4M7 4l-3 3 3 3M17 14l3 3-3 3"/></svg><h3>Fitted to you</h3><p>Ready-made shirts and trousers, with minor alterations so each piece sits right.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M3 18h18M5 18l2-8h10l2 8M9 10V6h6v4"/></svg><h3>Cared for, end to end</h3><p>We pick up, wash, steam-iron and return everything, fresh and hygienically packed.</p></div>
+  </div>
+ </div>
+</div>
+
+<style>
+.who{background:var(--stone)}
+.who .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chips span{padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+</style>
+<div class="band who">
+ <div class="wrap">
+  <div style="flex:1 1 380px">
+   <h2>Made for people with full calendars</h2>
+   <div class="chips"><span>Working professionals</span><span>Corporate teams</span><span>Business owners</span><span>IT professionals</span><span>Frequent travellers</span><span>Fashion enthusiasts</span></div>
+  </div>
+  <a class="btn" href="#contact">Talk to a stylist</a>
+ </div>
+</div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="view" id="v-how">
+<style>
+.phead{background:var(--wine);color:#f6eee8}
+.phead .lead{color:#dccfd4}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;margin-top:8px}
+.steps li{list-style:none;padding:24px 20px 8px 0;border-top:2px solid var(--line);position:relative}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.steps h3{font-size:24px;margin-top:6px}.steps p{color:var(--mute);font-size:15.5px}
+.steps small{color:var(--gold);font-weight:700;font-size:14px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.steps li{border-top:0;border-left:2px solid var(--line);padding:4px 0 24px 26px}.steps li::before{top:8px;left:-7px}}
+</style>
+<div class="band phead">
+ <div class="wrap">
+  <h1>How it works</h1>
+  <p class="lead">Five steps from sign-up to a wardrobe that keeps refreshing itself. After the first fitting, the cycle runs on its own.</p>
+ </div>
+</div>
+<div class="band">
+ <div class="wrap">
+  <ol class="steps" style="padding:0;margin:0">
+   <li><small>Step one</small><h3>Subscribe</h3><p>Pick a 1, 2 or 3-month plan and register your details.</p></li>
+   <li><small>Step two</small><h3>Get measured and styled</h3><p>Your stylist takes measurements and talks through your work, routine and taste.</p></li>
+   <li><small>Step three</small><h3>Receive your sets</h3><p>Fitted, paired outfits arrive pressed and ready to wear.</p></li>
+   <li><small>Step four</small><h3>We collect and clean</h3><p>Worn pieces are picked up, professionally washed and steam-ironed.</p></li>
+   <li><small>Step five</small><h3>Fresh looks return</h3><p>Clean pieces come back restyled, alongside new ones.</p></li>
+  </ol>
+ </div>
+</div>
+
+<style>
+.rot{background:var(--stone)}
+.rot .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.track{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px clamp(14px,2.4vw,28px)}
+.weeks{display:grid;grid-template-columns:5.5em minmax(0,1fr);font-size:13px;color:var(--mute);margin-bottom:8px}
+.weeks div{display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;height:34px;font-size:14px}
+.row .t{position:relative;height:100%;border-top:1px dashed var(--line)}
+.row:last-child .t{border-bottom:1px dashed var(--line)}
+.dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--wine2)}
+.dot.b{background:var(--gold)}
+.link{position:absolute;top:50%;height:2px;background:linear-gradient(90deg,var(--wine2),var(--gold));opacity:.5}
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.pair div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pair b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px}
+.pair span{font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.rot .wrap{grid-template-columns:1fr}}
+</style>
+<div class="band rot">
+ <div class="wrap">
+  <div>
+   <h2>Every piece earns a second, different look</h2>
+   <p>Within the month, each piece comes back once more, cleaned and pressed, and paired with something new. The same shirt reads differently with another trouser, layer or accessory, so you get more variety from fewer garments.</p>
+   <div class="pair">
+    <div><b>First wear, week 1</b><span>Sky oxford shirt with charcoal trousers and brown loafers</span></div>
+    <div><b>Second wear, week 3</b><span>The same shirt with navy chinos, a knit tie and a light blazer</span></div>
+   </div>
+   <p style="font-size:13px;color:var(--mute);margin-top:12px">Sample pairing for illustration.</p>
+  </div>
+  <div class="track" aria-label="Month view of ten sets, each worn twice">
+   <div class="weeks"><span></span><div><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div></div>
+   <div id="rows"></div>
+   <div class="key"><span><i style="background:var(--wine2)"></i>First wear</span><span><i style="background:var(--gold)"></i>Back, restyled</span></div>
+   <p style="font-size:13px;color:var(--mute);margin:10px 0 0">Example Basic plan month. Your stylist sets the actual schedule.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- ================= PLANS ================= -->
+<section class="view" id="v-plans">
+<div class="band phead">
+ <div class="wrap">
+  <h1>Plans and pricing</h1>
+  <p class="lead">Every plan includes fitting and styling, laundry and ironing, and regular pickup and delivery. Longer plans lower your monthly cost.</p>
+ </div>
+</div>
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:calc(-1 * clamp(28px,4vw,56px))}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column}
+.plan.pop{background:var(--wine2);color:#f6eee8;border-color:var(--wine2);box-shadow:0 24px 60px -24px rgba(63,21,38,.55)}
+.plan .tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--gold);color:#22140f;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.plan h3{font-size:32px;margin:0}
+.plan .dur{color:var(--mute);font-size:15px}.plan.pop .dur{color:#dccfd4}
+.price{font-family:"Cormorant Garamond",serif;font-size:50px;font-weight:600;line-height:1;margin:22px 0 4px}
+.pm{font-size:15px;color:var(--mute)}.plan.pop .pm{color:#dccfd4}
+.pm b{color:var(--ink)}.plan.pop .pm b{color:var(--gold)}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:15.5px}
+.plan li{display:flex;gap:10px}.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322140f' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{margin-top:auto}
+.plan:not(.pop) .btn{background:var(--wine2);color:#f6eee8}
+.cmp{margin-top:56px;display:grid;gap:14px;max-width:760px}
+.cmp .r{display:grid;grid-template-columns:7em minmax(0,1fr) 7.5em;align-items:center;gap:14px;font-size:15px}
+.cmp .b{height:14px;border-radius:7px;background:var(--wine2)}
+.cmp .r:last-child .b{background:var(--gold)}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+</style>
+<div class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="plans" id="plancards"></div>
+  <div class="cmp">
+   <h3 style="margin-bottom:4px">Monthly cost by plan</h3>
+   <div id="cmp"></div>
+  </div>
+ </div>
+</div>
+
+<style>
+.faq{background:var(--stone)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:12px}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<div class="band faq">
+ <div class="wrap">
+  <h2>Questions, answered</h2>
+  <div>
+   <details><summary>What counts as a set?</summary><p>A set is one complete outfit, typically a shirt and trousers, chosen and paired by your stylist.</p></details>
+   <details><summary>Do I keep the clothes?</summary><p>The clothes rotate. Worn pieces are collected for cleaning and either return restyled or are replaced with new ones.</p></details>
+   <details><summary>Why does a piece come back in the same month?</summary><p>Each piece is worn twice in a month, the second time with different pairings, so you get more looks from the same wardrobe and nothing feels repetitive.</p></details>
+   <details><summary>What if something doesn't fit?</summary><p>Minor alterations are included. Tell your stylist and the piece will be adjusted or swapped.</p></details>
+   <details><summary>How often are pickup and delivery?</summary><p>Collections and deliveries run on a regular schedule agreed with you at sign-up.</p></details>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="view" id="v-services">
+<div class="band phead">
+ <div class="wrap">
+  <h1>Everything your wardrobe needs</h1>
+  <p class="lead">Six services that usually take six different shops, delivered by one team and one subscription.</p>
+ </div>
+</div>
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.svc div{padding:28px 0;border-top:1px solid var(--line)}
+.svc svg{width:44px;height:44px;stroke:var(--gold);margin-bottom:14px}
+.svc p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}}
+</style>
+<div class="band">
+ <div class="wrap svc" id="svc"></div>
+</div>
+
+<style>
+.adv{background:var(--wine);color:#f6eee8}
+.adv .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.adv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.adv li{background:var(--wine);padding:22px}
+.adv li b{display:block;font-family:"Cormorant Garamond",serif;font-size:23px;color:var(--gold);margin-bottom:4px}
+.adv li span{font-size:15px;color:#dccfd4}
+@media(max-width:900px){.adv .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.adv ul{grid-template-columns:1fr}}
+</style>
+<div class="band adv">
+ <div class="wrap">
+  <div>
+   <h2>What you get back</h2>
+   <p style="color:#dccfd4">Time, energy and a wardrobe that's always ready. The benefits add up from the first week.</p>
+   <a class="btn" href="#plans" style="margin-top:10px">Choose a plan</a>
+  </div>
+  <ul>
+   <li><b>Hours saved</b><span>No shopping trips, laundry runs or ironing.</span></li>
+   <li><b>Lower bills</b><span>No washing, drying or ironing at home means less electricity used.</span></li>
+   <li><b>Professional care</b><span>Garments washed and steam-pressed by specialists.</span></li>
+   <li><b>Perfect fit</b><span>Alterations and styling tailored to you.</span></li>
+   <li><b>Always fresh</b><span>New and restyled looks arrive on schedule.</span></li>
+   <li><b>Hygienic and secure</b><span>Clean handling, sealed packing, tracked garments.</span></li>
+  </ul>
+ </div>
+</div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" id="v-contact">
+<style>
+.ct{background:var(--wine);color:#f6eee8;min-height:calc(100vh - 72px)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ct .lead{color:#dccfd4}
+.info{display:grid;gap:18px;margin-top:30px}
+.info div{border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+.info small{display:block;color:#cdbfc5;font-size:14px}
+.info b{font-weight:600;font-size:17px}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+textarea{min-height:110px;resize:vertical}
+.err{color:#c0392b;font-size:13px;font-weight:500;min-height:0}
+form .btn{justify-self:start}
+.note{font-size:13px;color:var(--mute);font-weight:400}
+.done{grid-column:1/-1;text-align:center;padding:40px 10px}
+.done svg{width:56px;height:56px;stroke:var(--gold)}
+@media(max-width:900px){.ct .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<div class="band ct">
+ <div class="wrap">
+  <div>
+   <h1>Book a styling call</h1>
+   <p class="lead">Tell us a little about yourself and the plan you're considering. A stylist will get back to you to arrange your measurement and first consultation.</p>
+   <div class="info">
+    <div><small>Phone</small><b>+91 00000 00000</b></div>
+    <div><small>Email</small><b>hello@example.com</b></div>
+    <div><small>Hours</small><b>Monday to Saturday, 9 am to 7 pm</b></div>
+   </div>
+   <p style="font-size:13px;color:#cdbfc5;margin-top:14px">Placeholder contact details.</p>
+  </div>
+  <form id="form" novalidate>
+   <label>Full name<input id="f-name" name="name" autocomplete="name" required><span class="err" data-for="f-name"></span></label>
+   <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" data-for="f-phone"></span></label>
+   <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" data-for="f-email"></span></label>
+   <label>City<input id="f-city" name="city" autocomplete="address-level2"></label>
+   <label>Plan of interest<select id="f-plan" name="plan"><option value="">Not sure yet</option><option>Basic, 1 month</option><option>Premium, 2 months</option><option>Luxury, 3 months</option></select></label>
+   <label class="full">Anything we should know?<textarea id="f-msg" name="message" placeholder="Your work, style, sizes or preferred call time"></textarea></label>
+   <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+    <button class="btn" type="submit" style="background:var(--wine2);color:#f6eee8">Send request</button>
+    <span class="note">Demo form: nothing is sent yet.</span>
+   </div>
+  </form>
+ </div>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:#1a0a11;color:#cdbfc5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer .logo{color:#f6eee8;margin:0}
+footer nav{position:static;display:flex;flex-direction:row;flex-wrap:wrap;background:none;padding:0}
+footer nav a{padding:8px 10px;font-size:15px}
+</style>
+<footer class="band" style="padding-block:40px">
+ <div class="wrap">
+  <a class="logo" href="#home">Vogue Wagon</a>
+  <nav aria-label="Footer"><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <span>© 2026 Vogue Wagon</span>
+ </div>
+</footer>
+
+<script>
+{
+ const $=s=>document.querySelector(s);
+ const views=['home','how','plans','services','contact'];
+ const nav=$('#nav'),menu=$('#menu');
+
+ function route(){
+  let h=location.hash.slice(1);if(!views.includes(h))h='home';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+  document.title=(h==='home'?'':({how:'How it works',plans:'Plans',services:'Services',contact:'Contact'}[h]+' · '))+'Vogue Wagon';
+ }
+ addEventListener('hashchange',route);
+ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+
+ // Hero rail shirts
+ const cols=[['url(#g1)','#5c7fae'],['url(#g2)','#c9bca9'],['url(#g3)','#141b2b'],['url(#g5)','#9b8892'],['url(#g4)','#8e7055'],['url(#g1)','#5c7fae']];
+ $('#shirts').innerHTML=cols.map((c,i)=>{
+  const x=78+i*58, blazer=i===2, len=blazer?250:225;
+  return `<g transform="translate(${x} 63)">
+   <path d="M0 0 q0 -9 7 -9" stroke="#d9c39a" stroke-width="2.4" fill="none"/>
+   <path d="M-34 24 L0 10 L34 24" stroke="#d9c39a" stroke-width="3" fill="none"/>
+   <path d="M-36 30 Q-38 26 -30 24 L-10 16 L0 26 L10 16 L30 24 Q38 26 36 30 L40 ${len} Q0 ${len+12} -40 ${len} Z" fill="${c[0]}"/>
+   <path d="M8 26 L30 24 Q38 26 36 30 L40 ${len} Q24 ${len+8} 10 ${len+10} Z" fill="${c[1]}" opacity=".45"/>
+   ${blazer?`<path d="M-10 16 L-2 70 L-14 110 M10 16 L2 70 L14 110" stroke="#0d1220" stroke-width="2" fill="none"/><path d="M-22 120 h12" stroke="#0d1220" stroke-width="2"/>`
+   :`<path d="M-10 16 L0 34 L10 16" fill="#fff" opacity=".35"/><line x1="0" y1="34" x2="0" y2="${len}" stroke="${c[1]}" stroke-width="1.4"/>${[60,100,140,180].map(y=>`<circle cx="3" cy="${y}" r="1.8" fill="#fff" opacity=".7"/>`).join('')}`}
+   <path d="M-36 30 L-40 ${len}" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>
+  </g>`}).join('');
+
+ // Rotation track: 10 sets across a 28-day month
+ const firsts=[1,2,3,4,6,8,9,10,11,13], gap=14;
+ $('#rows').innerHTML=firsts.map((d,i)=>{
+  const a=(d-.5)/28*100,b=(d+gap-.5)/28*100;
+  return `<div class="row"><span>Set ${i+1}</span><div class="t"><span class="link" style="left:${a}%;width:${b-a}%"></span><span class="dot" style="left:${a}%"></span><span class="dot b" style="left:${b}%"></span></div></div>`}).join('');
+
+ // Plans
+ const plans=[
+  {n:'Basic',d:'1 month',sets:10,p:12999,m:1},
+  {n:'Premium',d:'2 months',sets:20,p:23998,m:2,pop:1},
+  {n:'Luxury',d:'3 months',sets:30,p:32997,m:3}];
+ const inr=n=>'₹'+n.toLocaleString('en-IN');
+ $('#plancards').innerHTML=plans.map(p=>{
+  const pm=p.p/p.m, save=12999*p.m-p.p;
+  return `<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="tag">Most popular</span>':''}
+   <h3>${p.n}</h3><span class="dur">${p.d} · ${p.sets} sets</span>
+   <div class="price">${inr(p.p)}</div>
+   <span class="pm">${inr(pm)} a month${save?` · <b>save ${inr(save)}</b>`:''}</span>
+   <ul><li>${p.sets} fitted, styled sets</li><li>Personal stylist and alterations</li><li>Laundry and steam ironing</li><li>Regular pickup and delivery</li></ul>
+   <a class="btn" href="#contact" data-plan="${p.n}">Choose ${p.n}</a></div>`}).join('');
+ $('#cmp').innerHTML=plans.map(p=>{const pm=p.p/p.m;return `<div class="r"><span>${p.n}</span><div class="b" style="width:${pm/12999*100}%"></div><b>${inr(pm)}/mo</b></div>`}).join('');
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b){const s=$('#f-plan');[...s.options].forEach(o=>{if(o.text.startsWith(b.dataset.plan))s.value=o.value||o.text})}});
+
+ // Services
+ const ic={
+  rail:'<path d="M3 5h18M6 5v2M18 5v2M8 7l-3 4v9h6V11L8 7zM16 7l-3 4v9h6V11l-3-4z"/>',
+  tape:'<circle cx="9" cy="12" r="6"/><circle cx="9" cy="12" r="2"/><path d="M15 12h6v4h-6"/>',
+  iron:'<path d="M3 17h17l-1-6a5 5 0 0 0-5-4H8"/><path d="M3 17l2-6h14"/>',
+  match:'<path d="M12 4l-4 3-5-1 1 5-3 3h22l-3-3 1-5-5 1z"/><path d="M7 14v6h10v-6"/>',
+  van:'<path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  ward:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M10 11v2M14 11v2"/>'};
+ const svc=[
+  ['rail','Fashion collection','Curated ready-made shirts and trousers, chosen for your work, season and taste.'],
+  ['tape','Perfect-fit alterations','Minor tailoring on every piece, so shoulders, sleeves and hems sit just right.'],
+  ['match','Stylish matching','Your stylist pairs each set, then restyles pieces into fresh combinations.'],
+  ['iron','Laundry and ironing','Professional washing and steam pressing, returned crisp and hygienically packed.'],
+  ['van','Pickup and delivery','Scheduled collection of worn clothes and doorstep delivery of fresh sets.'],
+  ['ward','Wardrobe management','We track what you have, what you have worn and what comes next.']];
+ $('#svc').innerHTML=svc.map(s=>`<div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+ // Contact form (placeholder: no backend)
+ const form=$('#form');
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const checks={'f-name':v=>v.trim()?'':'Please enter your name.','f-phone':v=>/^[+\d][\d\s-]{7,}$/.test(v.trim())?'':'Please enter a valid phone number.','f-email':v=>/^\S+@\S+\.\S+$/.test(v.trim())?'':'Please enter a valid email.'};
+  let ok=true;
+  for(const id in checks){const m=checks[id]($('#'+id).value);form.querySelector(`[data-for="${id}"]`).textContent=m;if(m)ok=false}
+  if(!ok)return;
+  const name=$('#f-name').value.trim().split(' ')[0];
+  form.reset();
+  form.innerHTML=`<div class="done"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg><h2 style="margin-top:14px"></h2><p style="margin:0 auto;color:var(--mute)">This is a demo form, so your details were not sent. Connect it to an email service or CRM before launch.</p></div>`;
+  form.querySelector('h2').textContent='Thank you'+(name?', '+name:'');
+ });
+
+ route();
+}
+</script>
+</body>
+</html>
